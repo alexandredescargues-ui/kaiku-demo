@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141714"><meta name="description" content="Send a sound. See what comes back."><title>KAIKU — Send a sound</title><link rel="stylesheet" href="./style.css?v=7"><script defer src="./pattern.js?v=7"></script><script defer src="./game.js?v=7"></script></head><body>
+<main>
+<header><a class="word" href="./" aria-label="Kaiku home">KAIKU<span>.</span></a><span class="tag">GITHUB PLAYTEST</span></header>
+<section class="hero"><p class="label" id="eyebrow">A SOUND POSTCARD</p><h1 id="title">Send a sound.<br>See what comes back.</h1><p id="intro">Turn a little sound from your day into something a friend can answer.</p><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div></section>
+<section class="studio" aria-label="Sound room">
+<div class="postcard">
+<div class="stamp" aria-hidden="true"><div class="stamp-art"><svg viewBox="0 0 300 150" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wavefill" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f6db8e"/><stop offset="1" stop-color="#e89766"/></linearGradient><pattern id="paperbits" width="17" height="19" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 7h1m1 6h1m-8 0h1" stroke="#f8e9ba" opacity=".22" stroke-linecap="round"/></pattern></defs><rect width="300" height="150" fill="url(#paperbits)"/><circle cx="142" cy="74" r="44" fill="url(#wavefill)"/><circle cx="142" cy="74" r="52" stroke="#f6db8e" opacity=".65"/><circle cx="142" cy="74" r="61" stroke="#f6db8e" opacity=".37"/><circle cx="142" cy="74" r="70" stroke="#f6db8e" opacity=".2"/><path d="M29 79h42l12-11 13 18 12-36 14 51 18-68 17 74 14-50 13 34 12-18 12 6h60" stroke="#182f30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 79h41m138 0h60" stroke="#9bcfbc" stroke-width="2.5" stroke-linecap="round"/><path d="M225 32q15-9 36 0t34 0m-70 10q15-9 36 0t34 0m-70 10q15-9 36 0t34 0" stroke="#9bcfbc" opacity=".6" stroke-width="1.4"/><circle cx="55" cy="118" r="3" fill="#eaa975"/><circle cx="240" cy="107" r="2" fill="#a2cdbd"/></svg></div></div>
+<div class="cardcopy"><blockquote id="incomingNote" class="incoming" hidden></blockquote>
+<p class="label" id="cardlabel">START WITH ONE SOUND</p>
+<h2 id="cardtitle">What’s within reach?</h2>
+<p id="cardhint">Tap a mug, snap your fingers, shake your keys. KAIKU puts it into a rhythm for you.</p>
+<div id="simpleActions"><button id="simpleRec" class="primary"><span class="recdot" aria-hidden="true"></span>Record a sound</button><button id="example" class="tertiary">Try one without a mic</button></div>
+<p class="cardstatus" id="simpleStatus" role="status"></p>
+</div></div>
+<div class="playarea" id="playarea" hidden>
+<div class="soundmarks" id="marks" aria-label="Sounds on your postcard"></div>
+<div id="shapes" class="shapes" hidden><span>Make it feel…</span><div><button class="plain" data-feel="0" aria-pressed="true">Steady</button><button class="plain" data-feel="1" aria-pressed="false">Playful</button><button class="plain" data-feel="2" aria-pressed="false">Airy</button></div></div>
+</div>
+<div class="transport"><button id="play" class="secondary" hidden>▶ Listen</button><button id="loop" class="plain loop" hidden aria-pressed="false">↻ Loop</button></div>
+<details id="advanced" class="advanced"><summary>Fine-tune the rhythm <span>optional</span></summary>
+<div class="studiohead"><div><p class="label" id="step">YOUR TURN</p><h2 id="boardtitle">Make a little rhythm</h2></div><div class="tempo" aria-label="Tempo 96 beats per minute"><b>96</b> BPM</div></div>
+<p class="hint" id="hint">Tap a dot to add a sound. No wrong notes.</p>
+<div class="bars" aria-label="Choose a bar"><button id="barA" class="plain" aria-pressed="true">Bar A</button><button id="barB" class="plain" aria-pressed="false">Bar B</button><span>2 bars · 16 steps</span></div><div id="kits" class="kits" aria-label="Sound palette"></div><div id="grid" class="grid"></div>
+<p class="hint kithelp">Pick a built-in sound or record a short hit for each lane. Tap a dot to place it.</p><div class="legend" id="legend" hidden><span>● First sound</span><span>● Answer</span></div>
+<button id="clear" class="plain">Clear both bars</button>
+<details class="mic" id="mic"><summary>Voice loop <span>optional</span></summary><div><p class="label">04 / YOUR VOICE</p><p class="hint">Hear four clicks, then record one bar (2.5 s). The first sound near beat 1 is aligned automatically. Tap purple steps to place it. Voice stays in this browser, not in share links.</p></div><div class="micbuttons"><button id="record" class="secondary">● Record</button><button id="audition" class="plain" disabled>Preview</button><button id="remove" class="plain" disabled>Remove</button></div><div id="countin" class="countin" aria-hidden="true" hidden><span>1</span><span>2</span><span>3</span><span>4</span></div><div id="timing" class="timing" hidden><label for="nudge">Voice timing <output id="offset" for="nudge">On beat</output></label><div class="nudges"><button id="earlier" class="plain" aria-label="Move voice 10 milliseconds earlier">−10 ms</button><input id="nudge" type="range" min="-100" max="100" step="5" value="0" aria-label="Voice timing offset"><button id="later" class="plain" aria-label="Move voice 10 milliseconds later">+10 ms</button></div><button id="resetTiming" class="tertiary">Reset to auto</button></div><p id="micstatus" role="status" aria-live="polite"></p></details>
+</details>
+</section>
+<section class="actions"><div id="sharing" class="sharing" hidden>
+<label for="shareNote">A note for your friend <span>optional</span></label>
+<textarea id="shareNote" maxlength="280" rows="2" placeholder="I made this with a mug. What would you add?"></textarea>
+<label id="includeWrap" class="include" hidden><input id="includeHits" type="checkbox"> <span>Include my recorded hits<small>Only selected hits go into the file. The voice loop stays in this browser.</small></span></label>
+<button id="mainaction" class="primary">Download postcard <span aria-hidden="true">↗</span></button>
+<small class="expiry">Send the downloaded .kaiku file with the demo link. No audio is uploaded.</small>
+<div id="sharebox" class="sharebox" hidden><label for="shareurl">Demo link</label><input id="shareurl" type="url" readonly><button id="copyMessage" class="secondary">Copy demo link and message</button><textarea id="messageText" rows="4" readonly aria-label="Message to send" hidden></textarea></div></div>
+<p id="status" role="status" aria-live="polite"></p><p id="draftStatus" class="expiry" role="status"></p>
+<button id="openFile" class="tertiary">Open a postcard</button><input id="cardFile" type="file" accept=".kaiku,.json,application/json" hidden>
+<button id="demo" class="tertiary">Hear an example reply</button><a id="restart" class="tertiary" href="./" hidden>Back to your postcard</a></section>
+<footer>No scores. Just sound.<span>PUBLIC DEMO · NO ACCOUNT</span></footer>
+</main></body></html>
